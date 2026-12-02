@@ -3172,10 +3172,15 @@ function compute(mk, carry) {
   }
 
   for (i = 0; i < weeks.length; i++) {
-    var w = weeks[i];
+    var w = weeks[i], anyMarked = false;
     for (j = 0; j < w.rows.length; j++) {
       var r = w.rows[j], m = slot(r.name), ri, RW;
-      m.absent += num(r.A); m.late += num(r.L); m.weeks++;
+      /* Only a row with a P, A, L, M or S on it says the player was at the
+         meeting. A name with nothing next to it is a week not filled in yet,
+         and must not hand out perfect attendance. */
+      var marked = num(r.P) + num(r.A) + num(r.L) + num(r.M) + num(r.S) > 0;
+      if (marked) { anyMarked = true; m.weeks++; }
+      m.absent += num(r.A); m.late += num(r.L);
       for (ri = 0; ri < RULES.length; ri++) {
         RW = RULES[ri];
         if (!RW.src || (RW.src.kind !== 'week' && RW.src.kind !== 'weekAny' && RW.src.kind !== 'tyfcb')) continue;
@@ -3186,6 +3191,9 @@ function compute(mk, carry) {
         m.byWeek[w.tab] = (m.byWeek[w.tab] || 0) + got * RW.pts;
       }
     }
+    if (w.rows.length && !anyMarked)
+      warn('<b>' + esc(w.tab) + '</b> has names but no attendance (P, A, L, M or S) filled in yet, ' +
+           'so nobody earns perfect attendance from it until it is.');
   }
   for (k in trainOf) if (trainOf.hasOwnProperty(k) && !members[k]) slot(k);
 

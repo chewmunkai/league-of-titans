@@ -97,6 +97,8 @@ and decides what someone is.
   month and the squad gets the 50 once. By default only an **A** on the PALMS
   sheet costs it; a substitute still counts as present. There is a toggle on the
   SCORING tab if the chapter decides that arriving late should break it too.
+  A name with no P, A, L, M or S next to it is a week not filled in yet: it
+  earns nothing, so an empty weekly tab never hands out attendance points.
 - **Training** counts sessions, not people. Three sessions by one player scores
   the same as one session by three.
 - **TYFCB** is marked *pending* on the slide and is scored here at 25. If the
