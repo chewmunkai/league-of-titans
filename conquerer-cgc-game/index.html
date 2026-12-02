@@ -6248,6 +6248,17 @@ function checkData() {
     }
   if (list.length) msgs.push('Active in the sheet but on no squad, so their points are going nowhere: <b>' +
     esc(list.join(', ')) + '</b>. Drag them onto a squad on the Roster board.');
+  /* The weekly Master list is where names come from. A squad member spelled
+     any other way is a different person to the board and scores nothing. */
+  var inWeeks = {}, ghosts = [];
+  for (i = 0; i < (DATA.weeks || []).length; i++)
+    for (j = 0; j < DATA.weeks[i].rows.length; j++) inWeeks[norm(DATA.weeks[i].rows[j].name)] = 1;
+  if ((DATA.weeks || []).length)
+    for (i = 0; i < ROSTER.length; i++)
+      if (ROSTER[i].team && !inWeeks[norm(ROSTER[i].name)]) ghosts.push(ROSTER[i].name);
+  if (ghosts.length) msgs.push('On a squad but not on the weekly Master list, so they score nothing: <b>' +
+    esc(ghosts.join(', ')) + '</b>. Names must be spelled exactly as First Name + Last Name on the ' +
+    'Master list. Remove them on the Roster board and drag in the Master list name instead.');
   $('warnbox').innerHTML = msgs.length ? '<div class="warn">' + msgs.join('<br><br>') + '</div>' : '';
 }
 

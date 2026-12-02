@@ -89,6 +89,13 @@ added to it at random.** Who is on which is decided in the room and recorded in
 the **Teams** tab. The board never guesses — nothing in this page reads a name
 and decides what someone is.
 
+**Names come from the Master list.** The weekly tab's `First Name` + `Last
+Name` is a player's name everywhere on the board. The Teams tab only says
+which squad each of those names is on, so every name in it must be spelled
+exactly the same (`Amir Asyura Abd Rashid`, not `Amir Asyura`). Anyone on a
+squad who is not on the Master list is flagged, because they would score
+nothing.
+
 ### What is scored, exactly
 
 - **Referral given** is `RGI + RGO` — given inside the chapter and given
