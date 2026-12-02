@@ -89,6 +89,13 @@ added to it at random.** Who is on which is decided in the room and recorded in
 the **Teams** tab. The board never guesses — nothing in this page reads a name
 and decides what someone is.
 
+**Names come from the Master list.** The weekly tab's `First Name` + `Last
+Name` is a player's name everywhere on the board. The Teams tab only says
+which squad each of those names is on, so every name in it must be spelled
+exactly the same (`Amir Asyura Abd Rashid`, not `Amir Asyura`). Anyone on a
+squad who is not on the Master list is flagged, because they would score
+nothing.
+
 ### What is scored, exactly
 
 - **Referral given** is `RGI + RGO` — given inside the chapter and given
@@ -97,6 +104,8 @@ and decides what someone is.
   month and the squad gets the 50 once. By default only an **A** on the PALMS
   sheet costs it; a substitute still counts as present. There is a toggle on the
   SCORING tab if the chapter decides that arriving late should break it too.
+  A name with no P, A, L, M or S next to it is a week not filled in yet: it
+  earns nothing, so an empty weekly tab never hands out attendance points.
 - **Training** counts sessions, not people. Three sessions by one player scores
   the same as one session by three.
 - **TYFCB** is marked *pending* on the slide and is scored here at 25. If the
